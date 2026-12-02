@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc: ['9.6.7', '9.8.4', '9.10.1']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: ${{ matrix.ghc }}
+          cabal-version: latest
+      - run: cabal update
+      - run: cabal build all --enable-tests
+      - run: cabal test --test-show-details=direct
+      - run: cabal check
+      - run: cabal sdist
+      - run: cabal haddock
+      - uses: actions/upload-artifact@v4
+        if: matrix.ghc == '9.8.4'
+        with:
+          name: sdist
+          path: dist-newstyle/sdist/*.tar.gz
