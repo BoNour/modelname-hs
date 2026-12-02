@@ -7,9 +7,8 @@ description:
   @claude-sonnet-4-5@, OpenRouter puts the vendor in front, Mistral adds a
   date code. This library reads API IDs and display names the same way, so
   @claude-3-5-sonnet-20241022@ and @Claude Sonnet 4.5@ land in the same
-  family and sort correctly.
-  .
-  A list of current model names lives at <https://whizi.io/models/>.
+  family and sort correctly. A list of current model names lives at
+  <https://whizi.io/models/>.
 homepage:           https://whizi.io/models/
 bug-reports:        https://github.com/BoNour/modelname-hs/issues
 license:            MIT
